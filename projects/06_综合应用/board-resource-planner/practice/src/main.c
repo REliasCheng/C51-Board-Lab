@@ -95,10 +95,20 @@ int main(int argc, char **argv)
         return failed;
     }
 
-    add_module(&plan, BOARD_MODULE_SEVEN_SEGMENT);
-    add_module(&plan, BOARD_MODULE_UART);
-    add_module(&plan, BOARD_MODULE_INDEPENDENT_KEYS);
-    add_module(&plan, BOARD_MODULE_AT24C02);
-    add_module(&plan, BOARD_MODULE_LED);
-    return 0;
+    if (add_module(&plan, BOARD_MODULE_SEVEN_SEGMENT) != BOARD_PLAN_OK) {
+        failed = 1;
+    }
+    if (add_module(&plan, BOARD_MODULE_UART) != BOARD_PLAN_OK) {
+        failed = 1;
+    }
+    if (add_module(&plan, BOARD_MODULE_INDEPENDENT_KEYS) != BOARD_PLAN_OK) {
+        failed = 1;
+    }
+    if (add_module(&plan, BOARD_MODULE_AT24C02) != BOARD_PLAN_OK) {
+        failed = 1;
+    }
+    if (add_module(&plan, BOARD_MODULE_LED) != BOARD_PLAN_OK) {
+        failed = 1;
+    }
+    return failed;
 }
