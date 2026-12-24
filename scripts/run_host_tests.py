@@ -50,6 +50,7 @@ def execute(command: list[str]) -> None:
 
 def verify_cli(executable: Path) -> None:
     cases = (
+        ([], 1, "CONFLICT with UART", ""),
         (["--list"], 0, "Timer0 tick", ""),
         (["UART", "Timer0 tick"], 0, "accepted 2/2 modules", ""),
         (["UART", "independent keys"], 1, "CONFLICT with UART", ""),
@@ -124,9 +125,10 @@ def main() -> int:
         compile_command.extend(str(source) for source in sources)
         compile_command.extend(("-I", str(PLANNER_INCLUDE), "-o", str(executable)))
         execute(compile_command)
-        execute([str(executable)])
         if program_name == "board-resource-planner-demo":
             verify_cli(executable)
+        else:
+            execute([str(executable)])
 
     mode = "sanitizers" if args.sanitizers else "strict warnings"
     print(f"planner verification passed: {len(PROGRAMS)} programs ({mode})")
